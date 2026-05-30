@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhruv Kothari</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #0d0d0d;
+    --surface:  #161616;
+    --border:   #242424;
+    --border-hi:#333333;
+    --text:     #e8e6e1;
+    --muted:    #6b6b6b;
+    --dim:      #3a3a3a;
+    --accent:   #c8c0b0;
+    --serif:    'DM Serif Display', Georgia, serif;
+    --mono:     'DM Mono', monospace;
+    --sans:     'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+  }
+
+  section {
+    padding: 7rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section:last-of-type { border-bottom: none; }
+
+  /* ── HERO ── */
+  #home {
+    padding-top: 14rem;
+    padding-bottom: 9rem;
+  }
+
+  .hero-mono {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: rise 0.7s 0.05s ease forwards;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 7vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: rise 0.7s 0.15s ease forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 440px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: rise 0.7s 0.25s ease forwards;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: rise 0.7s 0.35s ease forwards;
+  }
+
+  .hero-links a {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .hero-links a:hover { color: var(--text); border-color: var(--dim); }
+
+  /* ── SECTION LABEL ── */
+  .sec-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.14em;
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .sec-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── ABOUT ── */
+  .about-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  .about-text p:last-child { margin-bottom: 0; }
+
+  .about-text strong { color: var(--text); font-weight: 400; }
+
+  .stats-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-row:first-child { border-top: 1px solid var(--border); }
+
+  .stat-val {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--text);
+  }
+
+  .stat-key {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-align: right;
+  }
+
+  /* ── SKILLS ── */
+  .skills-body {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+
+  .skill-col {
+    padding: 1.8rem;
+    border-right: 1px solid var(--border);
+  }
+
+  .skill-col:last-child { border-right: none; }
+
+  .skill-col-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    margin-bottom: 1.2rem;
+  }
+
+  .skill-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .skill-col ul li {
+    font-size: 0.85rem;
+    color: var(--text);
+    font-weight: 300;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .exp-row {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .exp-row:first-child { border-top: 1px solid var(--border); }
+
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    padding-top: 0.2rem;
+    line-height: 1.5;
+  }
+
+  .exp-org-tag {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.35rem;
+  }
+
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .exp-bullets li {
+    font-size: 0.87rem;
+    color: var(--muted);
+    padding-left: 1.1rem;
+    position: relative;
+    line-height: 1.65;
+  }
+
+  .exp-bullets li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--dim);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── PROJECTS ── */
+  .proj-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .proj-row {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .proj-row:first-child { border-top: 1px solid var(--border); }
+
+  .proj-badge {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.07em;
+    padding-top: 0.2rem;
+    line-height: 1.6;
+  }
+
+  .proj-name {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+  }
+
+  .proj-desc {
+    font-size: 0.87rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+
+  .proj-link {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1px;
+    transition: color 0.2s;
+  }
+
+  .proj-link:hover { color: var(--text); }
+
+  .proj-img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .about-photo {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    object-position: top;
+    border: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  .achieve-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .achieve-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .achieve-row:first-child { border-top: 1px solid var(--border); }
+
+  .achieve-title {
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 300;
+  }
+
+  .achieve-meta {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-align: right;
+    flex-shrink: 0;
+    margin-left: 2rem;
+  }
+
+  /* ── RESUME ── */
+  .resume-wrap {
+    border: 1px solid var(--border);
+    padding: 3rem;
+  }
+
+  .resume-head {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .resume-name {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+
+  .resume-contact {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .resume-contact a { color: var(--muted); text-decoration: none; }
+  .resume-contact a:hover { color: var(--text); }
+
+  .r-section { margin-bottom: 2.2rem; }
+
+  .r-section-title {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.14em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .r-entry { margin-bottom: 1.3rem; }
+
+  .r-entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.15rem;
+    gap: 1rem;
+  }
+
+  .r-entry-title { font-size: 0.9rem; font-weight: 400; color: var(--text); }
+  .r-entry-date {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .r-entry-sub {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.03em;
+  }
+
+  .r-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
+
+  .r-bullets li {
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .r-bullets li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--dim);
+  }
+
+  .skills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skills-row span {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2.5rem 0;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATION ── */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .container { padding: 0 1.5rem; }
+    section { padding: 5rem 0; }
+    .about-body { grid-template-columns: 1fr; gap: 2.5rem; }
+    .skills-body { grid-template-columns: 1fr; }
+    .skill-col { border-right: none; border-bottom: 1px solid var(--border); }
+    .skill-col:last-child { border-bottom: none; }
+    .exp-row, .proj-row { grid-template-columns: 1fr; gap: 0.75rem; }
+    .resume-wrap { padding: 1.5rem; }
+    .achieve-row { flex-direction: column; gap: 0.2rem; }
+    .achieve-meta { margin-left: 0; text-align: left; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">dhruv kothari</span>
+  <ul class="nav-links">
+    <li><a href="#home">home</a></li>
+    <li><a href="#about">about</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#resume">resume</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="container">
+<section id="home">
+  <p class="hero-mono">// junior · dublin, ca · class of 2027</p>
+  <h1 class="hero-name">
+    Engineer.<br>
+    Builder.<br>
+    <em>Thinker.</em>
+  </h1>
+  <p class="hero-sub">
+    Interested in the intersection of aerospace, AI, and software. NASA intern. Hackathon Club president. Varsity tennis player.
+  </p>
+  <div class="hero-links">
+    <a href="mailto:reachdhruv5@gmail.com">reachdhruv5@gmail.com</a>
+    <a href="https://github.com/kotharidhruv" target="_blank">github.com/kotharidhruv</a>
+    <a href="tel:9253641470">925-364-1470</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label reveal">01 about</div>
+
+  <div class="about-body reveal">
+    <div class="about-text">
+      <p>
+        I'm a junior at <strong>Emerald High School</strong> in Dublin, CA with a 4.28 GPA. My interests sit at the intersection of aerospace, AI, and human-centered software; I like building things that solve real problems.
+      </p>
+      <p>
+        I've interned at <strong>NASA</strong>, volunteered at <strong>Chabot Space & Science Center</strong>, and led my school's <strong>Hackathon Club</strong> from 10 to 30 members. I also serve as a student representative on both the <strong>Dublin Unified School District's Technical Advisory Committee</strong> and the <strong>City of Dublin Youth Advisory Committee</strong>.
+      </p>
+      <p>
+        Outside of screens, I'm a <strong>Varsity Tennis</strong> player ranked top 200 in USTA Northern California and a 2025 North Coast Section doubles quarterfinalist.
+      </p>
+    </div>
+
+    <div class="stats-col">
+      <img src="dhruv.png" class="about-photo" alt="Dhruv Kothari">
+      <div class="stat-row">
+        <span class="stat-val">4.28</span>
+        <span class="stat-key">GPA</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-val">7K+</span>
+        <span class="stat-key">Content pieces moderated</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-val">30</span>
+        <span class="stat-key">Hackathon Club members</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-val">Top 200</span>
+        <span class="stat-key">USTA NorCal ranking</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-val">2</span>
+        <span class="stat-key">President's Volunteer Awards</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div style="margin-top: 4rem;" class="reveal">
+    <div class="sec-label" style="margin-bottom:1.5rem;">skills</div>
+    <div class="skills-body">
+      <div class="skill-col">
+        <div class="skill-col-label">PROFICIENT</div>
+        <ul><li>Python</li><li>JavaScript</li><li>HTML / CSS</li></ul>
+      </div>
+      <div class="skill-col">
+        <div class="skill-col-label">INTERMEDIATE</div>
+        <ul><li>Java</li><li>CAD</li><li>Unity</li></ul>
+      </div>
+      <div class="skill-col">
+        <div class="skill-col-label">AI / TOOLS</div>
+        <ul><li>RAG Pipelines</li><li>YOLO / OpenCV</li><li>SysML / Gaphor</li><li>LLM Integration</li><li>NLP</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label reveal">02 experience</div>
+
+  <div class="exp-list">
+
+    <div class="exp-row reveal">
+      <div class="exp-date">Jun – Aug 2025</div>
+      <div>
+        <div class="exp-org-tag">NASA INTERNSHIP</div>
+        <div class="exp-role">Research Intern</div>
+        <ul class="exp-bullets">
+          <li>Collaborated with a NASA mentor, 2 undergraduates, and 3 high school peers to develop AI-driven tools enhancing emergency response and aviation safety.</li>
+          <li>Leveraged the Gaphor Python library to analyze SysML models and extract actor/object relationships from safety response videos.</li>
+          <li>Integrated SysML models with NASA's ASRS database as inputs for a Retrieval-Augmented Generation LLM, enabling responders to analyze past missions and refine safety protocols.</li>
+          <li>Authored Python Gaphor documentation now used across NASA. Findings published on NASA's Technical Reports Server (NTRS).</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">SysML</span>
+          <span class="tag">Gaphor</span>
+          <span class="tag">RAG</span>
+          <span class="tag">MBSE</span>
+          <span class="tag">Python</span>
+          <span class="tag">Technical Writing</span>
+        </div>
+        <a href="https://ntrs.nasa.gov/citations/20250007303" target="_blank" rel="noopener" class="proj-link">View project →</a>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-date">2024 – Present</div>
+      <div>
+        <div class="exp-org-tag">CHABOT SPACE & SCIENCE CENTER</div>
+        <div class="exp-role">Galaxy Explorer / Museum Explainer</div>
+        <ul class="exp-bullets">
+          <li>Engage visitors on topics including vacuums, meteorite identification, biotechnology, and aerodynamics.</li>
+          <li>Part of the Engineering Inquiry Team; project outcomes often become part of Chabot exhibits and public showcase events.</li>
+          <li>Built an autonomous obstacle-avoiding rover using mBot Maker Kit. 1st place Autonomous Rover Navigation Challenge, Dec 2024.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Public Speaking</span>
+          <span class="tag">CAD</span>
+          <span class="tag">Product Design</span>
+          <span class="tag">Robotics</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-date">2023 – Present</div>
+      <div>
+        <div class="exp-org-tag">EMERALD HIGH SCHOOL</div>
+        <div class="exp-role">Hackathon Club President</div>
+        <ul class="exp-bullets">
+          <li>Grew club membership from 10 to 30. Plan weekly agendas, teach programming and algorithmic thinking, mentor teams at hackathons.</li>
+          <li>Top 10, 2025 ModelMinds Hackathon. Honorable Mention, 2024 Winter Mental Health Hackathon.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Leadership</span>
+          <span class="tag">Mentorship</span>
+          <span class="tag">Program Planning</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-date">May 2025 – Present</div>
+      <div>
+        <div class="exp-org-tag">DUBLIN UNIFIED SCHOOL DISTRICT</div>
+        <div class="exp-role">Technical Advisory Committee, Student Representative</div>
+        <ul class="exp-bullets">
+          <li>Selected as student voice for technology planning, purchases, and policy decisions across the district.</li>
+          <li>Collaborated with the DUSD CTO and teachers to modernize AI policy; developed guidelines for responsible AI use that promote learning, preserve critical thinking, and prevent AI-generated plagiarism.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Education Policy</span>
+          <span class="tag">AI Ethics</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-date">Jun 2024 – May 2025</div>
+      <div>
+        <div class="exp-org-tag">CITY OF DUBLIN</div>
+        <div class="exp-role">Youth Advisory Committee Member</div>
+        <ul class="exp-bullets">
+          <li>One of 13 members selected from Dublin's middle and high schools for a one-year advisory term.</li>
+          <li>Secured $2,500 in youth grant funding for microgreen farming and recycling initiatives.</li>
+          <li>Team lead for the Youth Mental Health Forum planning committee, Nov 2024.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Community Advocacy</span>
+          <span class="tag">Event Planning</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-date">Jan 2024 – Present</div>
+      <div>
+        <div class="exp-org-tag">CAREERVILLAGE.ORG</div>
+        <div class="exp-role">Content Moderator</div>
+        <ul class="exp-bullets">
+          <li>Moderated content on a nonprofit platform connecting students with career advice from real professionals.</li>
+          <li>Reviewed 7,000+ pieces of content; approved or flagged submissions per community guidelines.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Critical Thinking</span>
+          <span class="tag">Communication</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-label reveal">03 projects</div>
+
+  <div class="proj-list">
+
+    <div class="proj-row reveal">
+      <div class="proj-badge">1st Place<br>Los Altos Hacks<br>Apr 2025</div>
+      <div>
+        <div class="proj-name">ForensicAI Intelligent Video Analysis</div>
+        <img src="forensicai.png" class="proj-img" alt="ForensicAI project screenshot">
+        <p class="proj-desc">
+          An AI tool that integrates computer vision and LLMs to analyze CCTV footage and generate detailed breakdowns of events, individuals, and objects. Designed for crime investigators to extract actionable intelligence from video. Fine-tuned YOLO models for weapon detection and long-term person re-identification across footage. Through this project, I developed a deep understanding of practical computer vision applications and learned to take pre-trained models and fine-tune them using machine learning for domain-specific detection tasks.
+        </p>
+        <div class="tags" style="margin-bottom:1rem;">
+          <span class="tag">Python</span>
+          <span class="tag">OpenCV</span>
+          <span class="tag">Ultralytics YOLO</span>
+          <span class="tag">Hugging Face</span>
+          <span class="tag">Computer Vision</span>
+        </div>
+        <a href="https://devpost.com/software/forensicai?_gl=1*107lg19*_gcl_au*NjkzMDcyMTAuMTc2NTA2MzY0OA..*_ga*MzQxMTQxOTAzLjE3NjUwNjM2NDg.*_ga_0YHJK3Y10M*czE3NjUwNjM2NDckbzEkZzEkdDE3NjUwNjM2NzIkajM1JGwwJGgw" target="_blank" rel="noopener" class="proj-link">View project →</a>
+      </div>
+    </div>
+
+    <div class="proj-row reveal">
+      <div class="proj-badge">Congressional<br>App Challenge<br>2025</div>
+      <div>
+        <div class="proj-name">FocusBuddy</div>
+        <img src="flowstate.png" class="proj-img" alt="FocusBuddy project screenshot">
+        <p class="proj-desc">
+          Chrome extension that uses Gemini AI to monitor browser activity, assess focus levels, and provide real-time prompts when attention declines. Implements a focus mode to block distracting sites and generates session summary reports for self-reflection.
+        </p>
+        <div class="tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">Gemini AI</span>
+          <span class="tag">Chrome Extension</span>
+        </div>
+        <a href="https://youtu.be/qlvAZ3FCOrg?si=3Hm96IM-SKorHxfm" target="_blank" rel="noopener" class="proj-link">View project →</a>
+      </div>
+    </div>
+
+    <div class="proj-row reveal">
+      <div class="proj-badge">Personal<br>Project<br>2025</div>
+      <div>
+        <div class="proj-name">AutoVision Dashcam Analysis</div>
+        <img src="autovision.png" class="proj-img" alt="AutoVision project screenshot">
+        <p class="proj-desc">
+          Automatically analyzes dashcam footage to detect vehicles and pedestrians, track motion, and flag potential violations. Integrates a RAG-based legal assistant trained on California Vehicle Code. Generates annotated outputs and incident-style reports for dispute resolution and insurance documentation. Building on ForensicAI, I refined my machine learning pipeline for fine-tuning computer vision models and learned how to translate raw visual data into structured context that an LLM can reason about, grounding its responses in California Vehicle Code through RAG.
+        </p>
+        <div class="tags" style="margin-bottom:1rem;">
+          <span class="tag">Python</span>
+          <span class="tag">YOLOv8</span>
+          <span class="tag">OpenCV</span>
+          <span class="tag">RAG</span>
+        </div>
+        <a href="https://devpost.com/software/autovision-24xpaq" target="_blank" rel="noopener" class="proj-link">View project →</a>
+      </div>
+    </div>
+
+    <div class="proj-row reveal">
+      <div class="proj-badge">Top 10<br>ModelMinds<br>Hackathon 2025</div>
+      <div>
+        <div class="proj-name">Ethical AI Code Tutor</div>
+        <p class="proj-desc">
+          AI-powered coding tutor built on Code Llama using n-shot prompting. Accepts user-submitted Python code and provides guided feedback, pointing the user toward the fix rather than handing it over, preserving the learning process.
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Code Llama</span>
+          <span class="tag">N-shot Prompting</span>
+          <span class="tag">AI Ethics</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-row reveal">
+      <div class="proj-badge">Personal<br>Project</div>
+      <div>
+        <div class="proj-name">Mood-Based AI Music Recommendations</div>
+        <p class="proj-desc">
+          Users describe their day; the app uses NLP and sentiment analysis to identify emotion and recommend a matching music genre. Text is also saved as a personal journal entry for later reflection.
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">NLP</span>
+          <span class="tag">Sentiment Analysis</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-row reveal">
+      <div class="proj-badge">In Progress</div>
+      <div>
+        <div class="proj-name">Smart Ticketing System</div>
+        <p class="proj-desc">
+          Enables ticketless entry to school events by scanning a student's face at the entrance and matching it against yearbook photos using facial recognition. Currently scaling to support thousands of student IDs with efficient storage.
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">CV2</span>
+          <span class="tag">DeepFace</span>
+          <span class="tag">Computer Vision</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="sec-label reveal">04 achievements</div>
+
+  <div class="achieve-list reveal">
+    <div class="achieve-row">
+      <span class="achieve-title">NCS Doubles Quarterfinalist Tennis</span>
+      <span class="achieve-meta">Spring 2025</span>
+    </div>
+    <div class="achieve-row">
+      <span class="achieve-title">President's Volunteer Service Award Silver</span>
+      <span class="achieve-meta">2025</span>
+    </div>
+    <div class="achieve-row">
+      <span class="achieve-title">President's Volunteer Service Award Gold</span>
+      <span class="achieve-meta">2024</span>
+    </div>
+    <div class="achieve-row">
+      <span class="achieve-title">Top 200 USTA Northern California · 4th on Emerald Varsity Tennis</span>
+      <span class="achieve-meta">2024–2025</span>
+    </div>
+    <div class="achieve-row">
+      <span class="achieve-title">1st Place Los Altos Hacks (ForensicAI)</span>
+      <span class="achieve-meta">Apr 2025</span>
+    </div>
+    <div class="achieve-row">
+      <span class="achieve-title">Published on NASA Technical Reports Server (NTRS)</span>
+      <span class="achieve-meta">2025</span>
+    </div>
+    <div class="achieve-row">
+      <span class="achieve-title">Top 10 Projects ModelMinds Hackathon</span>
+      <span class="achieve-meta">2025</span>
+    </div>
+    <div class="achieve-row">
+      <span class="achieve-title">1st Place Autonomous Rover Navigation Challenge</span>
+      <span class="achieve-meta">Dec 2024</span>
+    </div>
+    <div class="achieve-row">
+      <span class="achieve-title">Honorable Mention Winter Mental Health Hackathon</span>
+      <span class="achieve-meta">2024</span>
+    </div>
+    <div class="achieve-row">
+      <span class="achieve-title">National Spanish Exam Silver</span>
+      <span class="achieve-meta">2024</span>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="sec-label reveal">05 resume</div>
+
+  <div class="resume-wrap reveal">
+    <div class="resume-head">
+      <div class="resume-name">Dhruv Kothari</div>
+      <div class="resume-contact">
+        925-364-1470 &nbsp;&middot;&nbsp;
+        <a href="mailto:reachdhruv5@gmail.com">reachdhruv5@gmail.com</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/kotharidhruv" target="_blank">github.com/kotharidhruv</a>
+      </div>
+    </div>
+
+    <div class="r-section">
+      <div class="r-section-title">TOPICS OF INTEREST</div>
+      <div class="skills-row">
+        <span>Aeronautics / Astronomy</span>
+        <span>Engineering</span>
+        <span>Space Technology</span>
+        <span>Software Engineering</span>
+        <span>AI / ML</span>
+      </div>
+    </div>
+
+    <div class="r-section">
+      <div class="r-section-title">EDUCATION</div>
+      <div class="r-entry">
+        <div class="r-entry-head">
+          <div class="r-entry-title">Emerald High School, Dublin, CA</div>
+          <div class="r-entry-date">Class of 2027</div>
+        </div>
+        <div class="r-entry-sub">Junior · GPA: 4.28</div>
+        <ul class="r-bullets">
+          <li>AP Calculus BC, AP Calculus AB, AP CS Applications, AP CS Principles, AP Physics C – Mechanics, Honors Chemistry, Precalculus (UC Honors), Python Programming (UC Honors), C Programming (UC Honors)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="r-section">
+      <div class="r-section-title">TECHNICAL SKILLS</div>
+      <div style="margin-bottom:0.6rem;font-family:var(--mono);font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;">PROFICIENT</div>
+      <div class="skills-row" style="margin-bottom:0.8rem;">
+        <span>Python</span><span>JavaScript</span><span>HTML / CSS</span>
+      </div>
+      <div style="margin-bottom:0.6rem;font-family:var(--mono);font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;">INTERMEDIATE</div>
+      <div class="skills-row" style="margin-bottom:0.8rem;">
+        <span>Java</span><span>CAD</span><span>Unity</span>
+      </div>
+      <div style="margin-bottom:0.6rem;font-family:var(--mono);font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;">BEGINNER</div>
+      <div class="skills-row">
+        <span>C</span><span>C#</span>
+      </div>
+    </div>
+
+    <div class="r-section">
+      <div class="r-section-title">WORK / VOLUNTEER EXPERIENCE</div>
+
+      <div class="r-entry">
+        <div class="r-entry-head">
+          <div class="r-entry-title">NASA Internship, Research Intern</div>
+          <div class="r-entry-date">Jun – Aug 2025</div>
+        </div>
+        <ul class="r-bullets">
+          <li>Developed AI-driven tools with a NASA mentor and team to enhance emergency response and aviation safety.</li>
+          <li>Analyzed SysML models via Gaphor; integrated with ASRS database for a RAG LLM enabling mission analysis and protocol refinement.</li>
+          <li>Authored Gaphor documentation now used across NASA. Findings published on NTRS and presented via poster.</li>
+        </ul>
+      </div>
+
+      <div class="r-entry">
+        <div class="r-entry-head">
+          <div class="r-entry-title">Chabot Space & Science Center, Galaxy Explorer</div>
+          <div class="r-entry-date">2024 – Present</div>
+        </div>
+        <ul class="r-bullets">
+          <li>Engage visitors on STEM topics; part of Engineering Inquiry Team. 1st place, Rover Navigation Challenge, Dec 2024.</li>
+        </ul>
+      </div>
+
+      <div class="r-entry">
+        <div class="r-entry-head">
+          <div class="r-entry-title">Hackathon Club President, Emerald High School</div>
+          <div class="r-entry-date">2023 – Present</div>
+        </div>
+        <ul class="r-bullets">
+          <li>Grew club from 10 to 30 members. Top 10 ModelMinds 2025. Honorable Mention 2024 Winter Mental Health Hackathon.</li>
+        </ul>
+      </div>
+
+      <div class="r-entry">
+        <div class="r-entry-head">
+          <div class="r-entry-title">DUSD Technical Advisory Committee, Student Representative</div>
+          <div class="r-entry-date">May 2025 – Present</div>
+        </div>
+        <ul class="r-bullets">
+          <li>Modernized district AI policy with DUSD CTO; developed responsible AI use guidelines.</li>
+        </ul>
+      </div>
+
+      <div class="r-entry">
+        <div class="r-entry-head">
+          <div class="r-entry-title">City of Dublin Youth Advisory Committee</div>
+          <div class="r-entry-date">Jun 2024 – May 2025</div>
+        </div>
+        <ul class="r-bullets">
+          <li>Secured $2,500 in youth grants for sustainability initiatives. Team lead for Youth Mental Health Forum, Nov 2024.</li>
+        </ul>
+      </div>
+
+      <div class="r-entry">
+        <div class="r-entry-head">
+          <div class="r-entry-title">Careervillage.org Content Moderator</div>
+          <div class="r-entry-date">Jan 2024 – Present</div>
+        </div>
+        <ul class="r-bullets">
+          <li>Reviewed 7,000+ pieces of content on a career advice nonprofit platform.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="r-section">
+      <div class="r-section-title">PROJECTS</div>
+
+      <div class="r-entry">
+        <div class="r-entry-head">
+          <div class="r-entry-title">ForensicAI 1st Place, Los Altos Hacks</div>
+          <div class="r-entry-date">Apr 2025</div>
+        </div>
+        <ul class="r-bullets">
+          <li>AI-powered CCTV analysis tool using YOLO for weapon detection and person re-ID, LLM for event breakdowns. Python, OpenCV, Hugging Face.</li>
+        </ul>
+      </div>
+
+      <div class="r-entry">
+        <div class="r-entry-head">
+          <div class="r-entry-title">FocusBuddy 2025 Congressional App Challenge</div>
+          <div class="r-entry-date">2025</div>
+        </div>
+        <ul class="r-bullets">
+          <li>Gemini AI-powered Chrome extension that monitors focus, blocks distracting sites, and generates session summary reports.</li>
+        </ul>
+      </div>
+
+      <div class="r-entry">
+        <div class="r-entry-head">
+          <div class="r-entry-title">AutoVision</div>
+          <div class="r-entry-date">2025</div>
+        </div>
+        <ul class="r-bullets">
+          <li>Dashcam footage analyzer using YOLOv8, OpenCV, and RAG legal assistant trained on California Vehicle Code.</li>
+        </ul>
+      </div>
+
+      <div class="r-entry">
+        <div class="r-entry-head">
+          <div class="r-entry-title">Ethical AI Code Tutor, Top 10, ModelMinds Hackathon</div>
+          <div class="r-entry-date">2025</div>
+        </div>
+        <ul class="r-bullets">
+          <li>Code Llama tutoring app using n-shot prompting that guides users toward fixes rather than providing direct answers.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="r-section" style="margin-bottom:0;">
+      <div class="r-section-title">ACHIEVEMENTS</div>
+      <ul class="r-bullets">
+        <li>Spring 2025 Doubles Quarterfinalist North Coast Section, Tennis</li>
+        <li>2025 President's Volunteer Service Award Silver &nbsp;|&nbsp; 2024 Gold</li>
+        <li>Ranked 4th, Emerald Varsity Tennis · Top 200 USTA NorCal</li>
+        <li>Published on NASA Technical Reports Server (NTRS), 2025</li>
+        <li>2024 National Spanish Exam Silver</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<footer>
+  DHRUV KOTHARI &nbsp;&middot;&nbsp; DUBLIN, CA &nbsp;&middot;&nbsp; CLASS OF 2027
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 50);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
